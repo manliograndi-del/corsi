@@ -155,8 +155,9 @@ function scheda(c){
  t.append(b);a.append(t,el('div','k',CAT[c.k]));
  if(c.x)a.append(el('span','st x','Posti esauriti al '+data(c.v,1)));
  else if(c.s&&c.s>=oggi)a.append(el('span','st',c.o.startsWith('Università Popolare')?'Secondo semestre dal '+data(c.s):'Parte il '+data(c.s)));
+ if(c.av)a.append(el('span','st x','Corso di palestra: serve l’abbonamento, orari da chiedere in sede'));
  const d=el('dl'),r=(k,v,no)=>{d.append(el('dt','',k),el('dd',v?'':'no',v||no))};
- r('Quando',c.w||(c.g&&c.s?GG[c.g[0]]+' '+data(c.s):''),'da chiedere');
+ r('Quando',c.w||(c.g&&c.s?GG[c.g[0]]+' '+data(c.s):''),c.av?'da chiedere in sede':'da chiedere');
  r('Dove',[c.c,c.p].filter(Boolean).join(', '));
  r('Prezzo',c.pr,'non indicato');if(c.a)r('Per chi',c.a);
  r('Con',c.con?c.o+' ('+c.con+')':c.o);if(c.m=='mista')r('Modo','in presenza oppure online');
