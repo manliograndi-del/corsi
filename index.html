@@ -72,6 +72,18 @@ h1{font-size:clamp(1.9rem,7vw,3.1rem);font-weight:800;letter-spacing:-.02em}
 .altri{display:block;margin:20px auto;min-height:50px;padding:0 26px;border:0;border-radius:10px;background:var(--verde);color:var(--su-verde);font-weight:700}
 .vuoto{background:var(--carta);border-radius:14px;padding:24px 18px}
 .vuoto p{margin:6px 0 0}
+.apre{margin-top:auto;align-self:flex-start;min-height:46px;padding:0 18px;border:0;border-radius:10px;background:var(--verde);color:var(--su-verde);font-weight:700}
+.sch .apre+.v{margin-top:0}
+.fil.due{grid-template-columns:1fr 1fr}
+#pnome:focus{outline:0}
+.sedi{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin:14px 0}
+.grup{background:var(--carta);border-radius:14px;margin:10px 0;overflow:clip}
+.grup summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 16px;font-weight:700;font-size:1.06rem;cursor:pointer;list-style:none}
+.grup summary::-webkit-details-marker{display:none}
+.grup summary small{margin-left:auto;color:var(--muto);font-weight:600;font-size:.88rem;white-space:nowrap}
+.grup summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--verde);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.grup[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.grup .lista{background:var(--fondo);padding:12px 0 6px}
 .pag{padding:26px 0 40px}.pag h1{font-size:clamp(1.7rem,6vw,2.4rem)}
 .pag>p,.come p,.come li{max-width:62ch}
 .come h2{font-size:1.25rem;margin:26px 0 4px}.come p{margin:6px 0}
@@ -95,9 +107,12 @@ footer{padding:26px 0 40px;color:var(--muto);font-size:.92rem}
 <div class="lista" id="lista"></div><div id="nulla" class="vuoto" hidden><h3>Nessun corso con questi filtri</h3><p id="nullap"></p></div>
 <button class="altri" id="altri" hidden>Mostra altri corsi</button>
 </section>
-<section id="v-centri" class="pag" hidden><h1>Scuole e centri che fanno corsi</h1><p>Piscine, palestre, scuole di danza, musica e teatro, soprattutto per bambini e ragazzi. Qui trovi il posto. Per i corsi, gli orari e i prezzi si guarda il loro sito.</p>
-<div class="cat" id="catc" role="group" aria-label="Attività"></div><div class="fil"><label>Comune<select id="comc"></select></label></div>
-<div class="conta"><h2 id="contac"></h2></div><div class="lista" id="listac"></div></section>
+<section id="v-centri" class="pag" hidden><h1>Scuole e centri che fanno corsi</h1><p>Piscine, palestre, maneggi, scuole di musica, di lingue e di teatro, associazioni, Unitre. Scegli un posto e vedi i suoi corsi.</p>
+<input class="cerca" id="qc" type="search" placeholder="Per esempio piscina, cavalli, Unitre" aria-label="Cerca un posto" autocomplete="off">
+<div class="cat" id="catc" role="group" aria-label="Materia" style="margin-top:14px"></div><div class="fil due"><label>Attività<select id="voc"></select></label><label>Comune<select id="comc"></select></label></div>
+<div class="conta"><h2 id="contac" aria-live="polite"></h2><button class="testo" id="azzerac" hidden>Togli i filtri</button></div><div class="lista" id="listac"></div><div id="nullac" class="vuoto" hidden><h3>Nessun posto con questi filtri</h3><p>Prova a togliere un filtro.</p></div>
+<button class="altri" id="altric" hidden>Mostra altri posti</button></section>
+<section id="v-posto" class="pag" hidden><button class="testo" id="indietro">Torna a scuole e centri</button><h1 id="pnome" tabindex="-1"></h1><p id="psotto"></p><div class="sedi" id="psedi"></div><div class="conta" id="pcontaw"><h2 id="pconta"></h2></div><div id="pgruppi"></div></section>
 <section id="v-salvati" class="pag" hidden><h1>I corsi che hai salvato</h1><p id="salp"></p><div class="lista" id="listas"></div></section>
 <section id="v-come" class="pag come" hidden><h1>Come funziona</h1>
 <h2>Da dove vengono i corsi</h2><p>Ogni scheda riporta quello che scrive chi organizza il corso, con il link alla sua pagina. Se un prezzo o un orario non c’è, la scheda lo dice.</p>
@@ -116,12 +131,12 @@ const GG=['','lunedì','martedì','mercoledì','giovedì','venerdì','sabato','d
 const MESI='gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(' ');
 const mem={leggi(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},scrivi(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const V0={q:'',k:'',com:'',eta:'',gio:'',mom:'',org:'',gr:0,fut:0,lib:0};
-let F={...V0,...mem.leggi('corsi-filtri',{})},salvati=new Set(mem.leggi('corsi-salvati',[])),D=[],C=[],mostra=30,catC='',vista='corsi';
+let F={...V0,...mem.leggi('corsi-filtri',{})},salvati=new Set(mem.leggi('corsi-salvati',[])),D=[],mostra=30,VO={},P=[],FC={q:'',k:'',v:'',com:''},mostraC=30,posto=null,scrollC=0,vista='corsi';
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ');
 const oggi=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const data=(s,anno)=>{const[a,m,g]=s.split('-');return (+g==1?'1°':+g)+' '+MESI[m-1]+(anno?' '+a:'')};
 const plur=(n,a,b)=>n.toLocaleString('it-IT')+' '+(n==1?a:b);
-const SIN={palestra:'ginnast',computer:'informatic',pc:'informatic',cucire:'cucit',cantare:'canto',ballare:'ball',dipingere:'pittur',cucinare:'cucina',disegnare:'disegn',foto:'fotograf',piscina:'nuoto',telefono:'smartphone',cellulare:'smartphone',ai:'intelligenza artificiale',recitare:'recitaz'};
+const SIN={cavalli:'equitaz',cavallo:'equitaz',maneggio:'equitaz',palestra:'ginnast',computer:'informatic',pc:'informatic',cucire:'cucit',cantare:'canto',ballare:'ball',dipingere:'pittur',cucinare:'cucina',disegnare:'disegn',foto:'fotograf',piscina:'nuoto',telefono:'smartphone',cellulare:'smartphone',ai:'intelligenza artificiale',recitare:'recitaz'};
 function passa(c,no){
  if(F.q&&no!='q'){for(const p of norm(F.q).split(/\s+/).filter(Boolean)){const s=SIN[p];if(!(p.length<4?(' '+c._t).includes(' '+p):c._t.includes(p))&&!(s&&c._t.includes(s)))return false}}
  if(F.k&&no!='k'&&c.k!=F.k)return false;
@@ -164,20 +179,73 @@ function disegna(){
  $('lista').replaceChildren(...R.slice(0,mostra).map(scheda));$('altri').hidden=R.length<=mostra;
  $('nulla').hidden=R.length>0;$('nullap').textContent='Prova a togliere un filtro. Il catalogo sta crescendo, quindi un corso che manca qui può esistere lo stesso.'}
 function cambia(){mostra=30;disegna()}
-function schedaC(c){const a=el('article','sch');a.id=c.id;a.append(el('h3','',c.t),el('div','k',c.k));if(c.d)a.append(el('p','n',c.d));const d=el('dl');d.append(el('dt','','Dove'),el('dd','',[c.c,c.p].filter(Boolean).join(', ')));
- if(c.a0!=null||c.a1!=null)d.append(el('dt','','Età'),el('dd','',c.a0!=null&&c.a1!=null?c.a0+'-'+c.a1+' anni':c.a0!=null?'dai '+c.a0+' anni':'fino a '+c.a1+' anni'));
- const l=el('a','v','Vai al sito');l.href=c.u;l.target='_blank';l.rel='noopener';a.append(d,l);return a}
-function disCentri(){const co=$('comc').value,ks=[...new Set(C.map(c=>c.k))];
- $('catc').replaceChildren(...['',...ks].map(k=>{const b=el('button','c',k||'Tutte');b.setAttribute('aria-pressed',catC==k);b.addEventListener('click',()=>{catC=k;disCentri()});return b}));
- const R=C.filter(c=>(!catC||c.k==catC)&&(!co||c.c==co));$('contac').textContent=plur(R.length,'posto','posti');$('listac').replaceChildren(...R.map(schedaC))}
+// scuole e centri: ogni organizzatore dei corsi è un posto, più i posti di cui non abbiamo ancora i corsi
+const nomeV=(k,i)=>VO[k][i],ultima=(k,i)=>i==VO[k].length-1;
+function faiPosti(Z){const M=new Map();
+ const prendi=o=>{if(!M.has(o))M.set(o,{t:o,id:'posto-'+norm(o).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),cs:[],s:[]});return M.get(o)};
+ for(const c of D)prendi(c.o).cs.push(c);
+ for(const z of Z)prendi(z.o).s=z.s;
+ P=[...M.values()];
+ for(const p of P){const n={};for(const c of [...p.cs,...p.s])n[c.c]=(n[c.c]||0)+1;p.com=Object.keys(n).sort((a,b)=>n[b]-n[a]||a.localeCompare(b,'it'));
+  const v={};for(const c of p.cs)v[c.k+':'+c.y]=(v[c.k+':'+c.y]||0)+1;for(const x of p.s)for(const[k,i]of x.y)v[k+':'+i]??=0;
+  p.v=Object.entries(v).sort((a,b)=>b[1]-a[1]).map(([q,n])=>{const[k,i]=q.split(':');return{k,i:+i,q,n}});
+  p._t=norm([p.t,...p.com,...p.v.map(x=>nomeV(x.k,x.i)),...p.s.flatMap(x=>[x.n,x.p,x.d]),...new Set(p.cs.flatMap(c=>[c.t,c.p]))].join(' '))}}
+// corsi e sedi di un posto che rispondono ai filtri
+function trova(p){const{k,v,com:co}=FC;
+ const n=p.cs.filter(c=>(!k||c.k==k)&&(!v||c.k+':'+c.y==v)&&(!co||c.c==co)).length;
+ return{n,si:n>0||p.s.some(x=>(!co||x.c==co)&&(!k&&!v||x.y.some(([a,i])=>v?a+':'+i==v:a==k)))}}
+function cercaP(p){return norm(FC.q).split(/\s+/).filter(Boolean).every(w=>p._t.includes(w)||SIN[w]&&p._t.includes(SIN[w]))}
+const dove=p=>p.com.length>3?p.com.slice(0,2).join(', ')+' e altri '+(p.com.length-2)+' comuni':p.com.join(', ');
+const eta=x=>x.a0!=null&&x.a1!=null?x.a0+'-'+x.a1+' anni':x.a0!=null?'dai '+x.a0+' anni':x.a1!=null?'fino a '+x.a1+' anni':'';
+const sito=u=>{const l=el('a','v','Vai al sito');l.href=u;l.target='_blank';l.rel='noopener';return l};
+function schedaP(p,n){const a=el('article','sch');a.append(el('h3','',p.t));
+ const V=p.v.filter(x=>!ultima(x.k,x.i)),W=V.length?V:p.v;a.append(el('div','k',W.slice(0,3).map(x=>ultima(x.k,x.i)?CAT[x.k]:nomeV(x.k,x.i)).join(' · ')+(W.length>3?' e altro':'')));
+ if(!p.cs.length&&p.s[0].d)a.append(el('p','n',p.s[0].d));
+ const d=el('dl');d.append(el('dt','','Dove'),el('dd','',p.s.length==1&&!p.cs.length?[p.s[0].c,p.s[0].p].filter(Boolean).join(', '):dove(p)));
+ if(p.cs.length){d.append(el('dt','','Corsi'),el('dd','',n&&n<p.cs.length?n+' su '+p.cs.length:n?p.cs.length:p.cs.length+', nessuno raccolto per questa scelta'));
+  const b=el('button','apre',n&&n<p.cs.length?'Vedi i corsi':p.cs.length==1?'Vedi il corso':'Vedi i '+p.cs.length+' corsi');b.setAttribute('aria-label',b.textContent+' di '+p.t);b.addEventListener('click',()=>apriPosto(p,1));a.append(d,b)}
+ else{d.append(el('dt','','Corsi'),el('dd','no','non li abbiamo ancora raccolti'));a.append(d);
+  if(p.s.length>1){const b=el('button','apre','Vedi le '+p.s.length+' sedi');b.addEventListener('click',()=>apriPosto(p,1));a.append(b)}else a.append(sito(p.s[0].u))}
+ return a}
+function disCentri(){
+ const Q=P.filter(cercaP),sx=$('catc').scrollLeft;
+ const diK=(p,k)=>{const s=FC.k,v=FC.v;FC.k=k;FC.v='';const r=trova(p).si;FC.k=s;FC.v=v;return r};
+ $('catc').replaceChildren(...[['','Tutte'],...Object.entries(CAT)].map(([k,t])=>{const b=el('button','c',t);b.append(el('small','',Q.filter(p=>diK(p,k)).length));b.setAttribute('aria-pressed',FC.k==k);b.addEventListener('click',()=>{FC.k=FC.k==k?'':k;FC.v='';cambiaC()});return b}));$('catc').scrollLeft=sx;
+ // voci, divise per materia, con quanti posti hanno ciascuna nel comune scelto
+ const n={};for(const p of Q){const S=new Set();for(const c of p.cs)if(!FC.com||c.c==FC.com)S.add(c.k+':'+c.y);for(const x of p.s)if(!FC.com||x.c==FC.com)for(const[k,i]of x.y)S.add(k+':'+i);for(const q of S)n[q]=(n[q]||0)+1}
+ const sv=$('voc');sv.replaceChildren(new Option('Tutte',''),...Object.keys(CAT).filter(k=>!FC.k||k==FC.k).map(k=>{const g=el('optgroup');g.label=CAT[k];g.append(...VO[k].map((t,i)=>[t,i]).filter(([t,i])=>n[k+':'+i]||FC.v==k+':'+i).sort((a,b)=>ultima(k,a[1])-ultima(k,b[1])||a[0].localeCompare(b[0],'it')).map(([t,i])=>new Option(t+' ('+(n[k+':'+i]||0)+')',k+':'+i)));return g}).filter(g=>g.children.length));sv.value=FC.v;
+ sel('comc',[...new Set(P.flatMap(p=>p.com))].sort((a,b)=>a.localeCompare(b,'it')).map(v=>[v,v]),'Tutti',FC.com);
+ const R=Q.map(p=>({p,...trova(p)})).filter(x=>x.si).map(x=>({...x,nm:FC.q&&(' '+norm(x.p.t)).includes(' '+norm(FC.q))?1:0})).sort((a,b)=>b.nm-a.nm||b.n-a.n||a.p.t.localeCompare(b.p.t,'it'));
+ $('contac').textContent=plur(R.length,'posto','posti');$('azzerac').hidden=!Object.values(FC).some(Boolean);
+ $('listac').replaceChildren(...R.slice(0,mostraC).map(x=>schedaP(x.p,x.n)));$('altric').hidden=R.length<=mostraC;$('nullac').hidden=R.length>0}
+function cambiaC(){mostraC=30;disCentri()}
+function disPosto(p){$('pnome').textContent=p.t;$('psotto').textContent=p.com.length>12?p.com.slice(0,12).join(', ')+' e altri '+(p.com.length-12)+' comuni':p.com.join(', ');
+ $('psedi').replaceChildren(...p.s.map(x=>{const a=el('article','sch');a.append(el('h3','',x.n));if(x.d)a.append(el('p','n',x.d));const d=el('dl');d.append(el('dt','','Dove'),el('dd','',[x.c,x.p].filter(Boolean).join(', ')));if(eta(x))d.append(el('dt','','Età'),el('dd','',eta(x)));a.append(d,sito(x.u));return a}));
+ $('pcontaw').hidden=!p.cs.length;$('pconta').textContent=plur(p.cs.length,'corso','corsi')+(p.v.filter(x=>x.n).length>1?', divisi per attività':'');
+ const G=p.v.filter(x=>x.n),su=x=>(FC.v?x.q==FC.v:FC.k&&x.k==FC.k)?1:0;G.sort((a,b)=>su(b)-su(a)||b.n-a.n);
+ $('pgruppi').replaceChildren(...G.map((x,j)=>{const d=el('details','grup'),s=el('summary','',nomeV(x.k,x.i));s.append(el('small','',plur(x.n,'corso','corsi')));const l=el('div','lista');d.append(s,l);
+  const riempi=()=>{if(d.open&&!l.firstChild)l.append(...p.cs.filter(c=>c.k==x.k&&c.y==x.i).sort((a,b)=>(FC.com&&(b.c==FC.com)-(a.c==FC.com))||a.t.localeCompare(b.t,'it',{numeric:true})).map(scheda))};
+  d.addEventListener('toggle',riempi);if(j==0||p.cs.length<=12){d.open=true;riempi()}return d}))}
+// la pagina del posto ha il suo indirizzo (#posto-nome), così il tasto indietro del telefono funziona
+function apriPosto(p,nuovo){if(nuovo){scrollC=scrollY;try{history.pushState({posto:p.id},'','#'+p.id)}catch(e){}}
+ posto=p;disPosto(p);vai('posto');scrollTo(0,0);$('pnome').focus({preventScroll:true})}
+function chiudiPosto(){posto=null;vai('centri');scrollTo(0,scrollC)}
+function dallIndirizzo(){const p=P.find(x=>'#'+x.id==location.hash);if(p)apriPosto(p);else if(vista=='posto')chiudiPosto()}
 function disSalvati(){const R=D.filter(c=>salvati.has(c.id));$('salp').textContent=R.length?'Li ritrovi qui ogni volta che apri il sito da questo dispositivo.':'Non hai ancora salvato nessun corso. Tocca il segnalibro in alto a destra su una scheda.';$('listas').replaceChildren(...R.map(scheda))}
-function vai(v){vista=v;for(const s of ['corsi','centri','salvati','come'])$('v-'+s).hidden=s!=v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v=='salvati')disSalvati()}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{vai(b.dataset.v);scrollTo(0,0)}));
-document.querySelector('.nome').addEventListener('click',e=>{e.preventDefault();vai('corsi');scrollTo(0,0)});
+function vai(v){vista=v;for(const s of ['corsi','centri','posto','salvati','come'])$('v-'+s).hidden=s!=v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==(v=='posto'?'centri':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v=='salvati')disSalvati()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{lascia();vai(b.dataset.v);scrollTo(0,0)}));
+document.querySelector('.nome').addEventListener('click',e=>{e.preventDefault();lascia();vai('corsi');scrollTo(0,0)});
+function lascia(){if(posto){posto=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
+addEventListener('popstate',dallIndirizzo);
+$('indietro').addEventListener('click',()=>{let s=null;try{s=history.state}catch(e){}if(s&&s.posto)history.back();else{lascia();chiudiPosto()}});
+let tqc;$('qc').addEventListener('input',e=>{clearTimeout(tqc);tqc=setTimeout(()=>{FC.q=e.target.value.trim();cambiaC()},150)});
+$('voc').addEventListener('change',e=>{FC.v=e.target.value;cambiaC()});
+$('azzerac').addEventListener('click',()=>{FC={q:'',k:'',v:'',com:''};$('qc').value='';cambiaC()});
+$('altric').addEventListener('click',()=>{mostraC+=30;disCentri()});
 let tq;$('q').value=F.q;$('q').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=e.target.value.trim();cambia()},150)});
 for(const k of ['com','eta','org'])$(k).addEventListener('change',e=>{F[k]=e.target.value;cambia()});
 $('gio').addEventListener('change',e=>{F.gio=e.target.value;if(!F.gio)F.mom='';cambia()});
-$('comc').addEventListener('change',disCentri);
+$('comc').addEventListener('change',e=>{FC.com=e.target.value;cambiaC()});
 $('azzera').addEventListener('click',()=>{F={...V0};$('q').value='';cambia()});
 $('altri').addEventListener('click',()=>{const n=mostra;mostra+=30;disegna();$('lista').children[n]?.querySelector('.v')?.focus({preventScroll:true})});
 vai('corsi');
@@ -186,10 +254,10 @@ Promise.all(['corsi.json','centri.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw
  // davanti chi deve ancora partire, in fondo gli esauriti
  const p=x=>x.x?2:x.s&&x.s>=oggi&&x.s<oggi.slice(0,4)*1+1+'-01-31'?0:1;
  D=d.map(x=>({...x,_t:norm([x.t,x.o,x.con,x.c,x.p,CAT[x.k]].join(' ')),_p:p(x),_h:h(x.id)})).sort((a,b)=>a._p-b._p||(a._p==0?a.s.localeCompare(b.s):0)||a._h-b._h);
- C=c.sort((a,b)=>a.t.localeCompare(b.t,'it'));
+ VO=c.voci;faiPosti(c.posti);
  const nc=new Set(D.map(x=>x.c)).size;$('titolo').textContent=D.length.toLocaleString('it-IT')+' corsi a Torino e provincia';
  $('piede').textContent='Corsi di '+new Set(D.map(x=>x.o)).size+' organizzatori in '+nc+' comuni. Ultima lettura delle pagine: '+data(D.reduce((m,x)=>x.v>m?x.v:m,''),1)+'.';
- sel('comc',[...new Set(C.map(x=>x.c))].sort((a,b)=>a.localeCompare(b,'it')).map(v=>[v,v]),'Tutti','');disegna();disCentri()
+ disegna();disCentri();dallIndirizzo()
 }).catch(()=>{$('conta').textContent='Non riesco a caricare i corsi. Ricarica la pagina.'});
 })();
 </script>
