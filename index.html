@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corsi in provincia di Torino</title>
+<meta name="description" content="Corsi in presenza a Torino e provincia, per ogni età. Cerca per materia, comune, giorno e orario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#e9f1ee;--carta:#fff;--ink:#0d2620;--muto:#4a635b;--linea:#c5d6cf;--verde:#0a5a47;--su-verde:#fff;--ocra:#ffb81c;--su-ocra:#2b1d00;--tenue:#d9e8e2;--h0:#dfeae6;--h1:#b9d8cc;--h2:#7fb9a5;--h3:#3a8c74;--h4:#0a5a47;--avviso:#9a3412;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fondo:#0b1a16;--carta:#132721;--ink:#e6f2ed;--muto:#9db8ae;--linea:#2a453c;--verde:#5fd0ae;--su-verde:#06231b;--tenue:#1c372f;--h0:#17302a;--h1:#1f4a3e;--h2:#2b6e5b;--h3:#3f9d82;--h4:#5fd0ae;--avviso:#ffb08a;color-scheme:dark}}
+:root[data-theme=dark]{--fondo:#0b1a16;--carta:#132721;--ink:#e6f2ed;--muto:#9db8ae;--linea:#2a453c;--verde:#5fd0ae;--su-verde:#06231b;--tenue:#1c372f;--h0:#17302a;--h1:#1f4a3e;--h2:#2b6e5b;--h3:#3f9d82;--h4:#5fd0ae;--avviso:#ffb08a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--verde)}
+:focus-visible{outline:3px solid var(--ocra);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:1120px;margin:auto;padding:0 16px}
+header{background:#0a5a47;color:#fff}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-top:6px}
+.nome{font:800 1.2rem/44px "Bricolage Grotesque",sans-serif;margin-right:auto;color:inherit;text-decoration:none}
+nav{display:flex;gap:2px;overflow-x:auto;margin:0 -8px}
+nav button{background:none;border:0;border-bottom:4px solid transparent;min-height:48px;padding:0 10px;font-weight:600;white-space:nowrap;color:inherit}
+nav button[aria-current=page]{border-color:var(--ocra)}
+.apri{display:grid;gap:22px;padding:26px 0 22px}
+h1{font-size:clamp(1.9rem,7vw,3.1rem);font-weight:800;letter-spacing:-.02em}
+.apri p{margin:10px 0 0;color:var(--muto);max-width:46ch}
+.cerca{display:block;width:100%;min-height:54px;border:2px solid var(--verde);border-radius:10px;background:var(--carta);padding:0 16px;font-size:17px;margin-top:18px}
+.cerca::placeholder{color:var(--muto)}
+.sett{background:var(--carta);border-radius:14px;padding:16px}
+.sett h2{font-size:1.15rem;font-weight:700}
+.sett p{margin:2px 0 12px;font-size:.92rem}
+.gr{display:grid;grid-template-columns:auto repeat(7,1fr);gap:4px}
+.gr span{font-size:.8rem;font-weight:600;color:var(--muto);align-self:center;text-align:center}
+.gr span.o{text-align:left;padding-right:4px}
+.gr button{border:0;border-radius:7px;min-height:44px;padding:0;font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums;color:var(--ink);min-width:0}
+.gr button.h3,.gr button.h4{color:var(--su-verde)}
+:root[data-theme=dark] .gr button.h2{color:#fff}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3)}.h4{background:var(--h4)}
+.gr button[aria-pressed=true]{background:var(--ocra);color:var(--su-ocra);box-shadow:0 0 0 2px var(--ink)}
+.cat{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;margin:0 -16px;scrollbar-width:thin}
+.cat button,.lev{border:1.5px solid var(--linea);background:var(--carta);border-radius:22px;min-height:44px;padding:0 14px;white-space:nowrap;font-weight:600;font-size:.95rem}
+.cat small{color:var(--muto);font-weight:500;font-size:.85em;margin-left:4px}
+[aria-pressed=true].c{background:var(--verde);border-color:var(--verde);color:var(--su-verde)}
+[aria-pressed=true].c small{color:inherit}
+.fil{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fil label{font-size:.85rem;font-weight:600;color:var(--muto);min-width:0}
+.fil select{display:block;width:100%;min-height:46px;margin-top:3px;border:1.5px solid var(--linea);border-radius:9px;background:var(--carta);padding:0 10px;font-size:16px;font-weight:500;color:var(--ink)}
+.lv{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.conta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;margin:20px 0 10px;min-height:44px}
+.conta h2{font-size:1.3rem;font-weight:700}
+.testo{background:none;border:0;min-height:44px;padding:0;color:var(--verde);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lista{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.sch{background:var(--carta);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+.sch .t{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.sch h3{font-size:1.16rem;font-weight:700}
+.sch .k{font-size:.86rem;color:var(--muto);font-weight:600}
+.sch dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.95rem}
+.sch dt{color:var(--muto)}.sch dd{margin:0;font-weight:500}
+.sch dd.no{color:var(--muto);font-weight:400}
+.st{align-self:flex-start;font-size:.86rem;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--ocra);color:var(--su-ocra)}
+.st.x{background:none;padding:0;color:var(--avviso)}
+.sch .n{font-size:.88rem;color:var(--muto);margin:0}
+.sch .v{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:3px}
+.sal{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;background:none;border-radius:50%;display:grid;place-items:center}
+.sal svg{width:24px;height:24px;fill:none;stroke:var(--verde);stroke-width:2;stroke-linejoin:round}
+.sal[aria-pressed=true] svg{fill:var(--ocra);stroke:var(--ocra)}
+.altri{display:block;margin:20px auto;min-height:50px;padding:0 26px;border:0;border-radius:10px;background:var(--verde);color:var(--su-verde);font-weight:700}
+.vuoto{background:var(--carta);border-radius:14px;padding:24px 18px}
+.vuoto p{margin:6px 0 0}
+.pag{padding:26px 0 40px}.pag h1{font-size:clamp(1.7rem,6vw,2.4rem)}
+.pag>p,.come p,.come li{max-width:62ch}
+.come h2{font-size:1.25rem;margin:26px 0 4px}.come p{margin:6px 0}
+footer{padding:26px 0 40px;color:var(--muto);font-size:.92rem}
+@media(min-width:820px){.apri{grid-template-columns:1fr 1fr;align-items:center;padding:40px 0 30px}.fil{grid-template-columns:repeat(4,1fr)}.cat{flex-wrap:wrap;overflow:visible}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="nome" href="#corsi">Corsi in provincia</a>
+<nav aria-label="Pagine"><button data-v="corsi">Corsi</button><button data-v="centri">Scuole e centri</button><button data-v="salvati">Salvati</button><button data-v="come">Guida</button></nav></div></header>
+<main class="w">
+<section id="v-corsi">
+<div class="apri"><div><h1 id="titolo">Corsi a Torino e provincia</h1>
+<p id="sotto">Per ogni età, in presenza. Cerca una materia oppure tocca il momento in cui sei libero.</p>
+<input class="cerca" id="q" type="search" placeholder="Per esempio inglese, yoga, chitarra" aria-label="Cerca un corso" autocomplete="off"></div>
+<div class="sett"><h2>Quando sei libero?</h2><p>I numeri dicono quanti corsi ci sono in quel momento.</p><div class="gr" id="griglia"></div></div></div>
+<div class="cat" id="cat" role="group" aria-label="Materia"></div>
+<div class="fil"><label>Comune<select id="com"></select></label><label>Età<select id="eta"></select></label><label>Giorno<select id="gio"></select></label><label>Chi organizza<select id="org"></select></label></div>
+<div class="lv" id="lev"></div>
+<div class="conta"><h2 id="conta" aria-live="polite">Carico i corsi</h2><button class="testo" id="azzera" hidden>Togli i filtri</button></div>
+<div class="lista" id="lista"></div><div id="nulla" class="vuoto" hidden><h3>Nessun corso con questi filtri</h3><p id="nullap"></p></div>
+<button class="altri" id="altri" hidden>Mostra altri corsi</button>
+</section>
+<section id="v-centri" class="pag" hidden><h1>Scuole e centri che fanno corsi</h1><p>Piscine, palestre, scuole di danza, musica e teatro, soprattutto per bambini e ragazzi. Qui trovi il posto. Per i corsi, gli orari e i prezzi si guarda il loro sito.</p>
+<div class="cat" id="catc" role="group" aria-label="Attività"></div><div class="fil"><label>Comune<select id="comc"></select></label></div>
+<div class="conta"><h2 id="contac"></h2></div><div class="lista" id="listac"></div></section>
+<section id="v-salvati" class="pag" hidden><h1>I corsi che hai salvato</h1><p id="salp"></p><div class="lista" id="listas"></div></section>
+<section id="v-come" class="pag come" hidden><h1>Come funziona</h1>
+<h2>Da dove vengono i corsi</h2><p>Ogni scheda riporta quello che scrive chi organizza il corso, con il link alla sua pagina. Se un prezzo o un orario non c’è, la scheda lo dice.</p>
+<h2>Prima di iscriverti</h2><p>Controlla sempre la pagina dell’organizzatore: posti, date e prezzi cambiano. L’iscrizione si fa da loro, non qui.</p>
+<h2>Settimane A e B</h2><p>Alcune Unitre fanno lezione una settimana sì e una no. A e B sono i due turni: il calendario è sul sito dell’Unitre.</p>
+<h2>Che cosa manca</h2><p>Il catalogo sta crescendo. Mancano ancora molte associazioni, diverse piscine e tanti comuni più piccoli. Alcune scuole non pubblicano giorni, orari o prezzi: in quel caso la scheda li lascia vuoti e il link porta alla loro pagina. Per ora ci sono solo corsi che si possono seguire in presenza.</p>
+<h2>I corsi salvati</h2><p>Restano solo su questo telefono o computer.</p></section>
+</main>
+<footer class="w" id="piede"></footer>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const CAT={lingue:'Lingue',sport:'Movimento e benessere',arte:'Arte e fai da te',cultura:'Storia, arte e società',scienza:'Scienza e salute',teatro:'Teatro e scrittura',musica:'Musica e canto',ballo:'Ballo e danza',cucina:'Cucina e gusto',digitale:'Digitale e informatica',giochi:'Giochi, orto e curiosità',lavoro:'Lavoro e professioni'};
+const ETA={pi:'0-2 anni',ma:'3-5 anni',el:'6-10 anni',ra:'11-17 anni',ad:'Adulti',an:'Terza età'};
+const GG=['','lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'],MM={m:'mattina',p:'pomeriggio',s:'sera'};
+const MESI='gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(' ');
+const mem={leggi(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},scrivi(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const V0={q:'',k:'',com:'',eta:'',gio:'',mom:'',org:'',gr:0,fut:0,lib:0};
+let F={...V0,...mem.leggi('corsi-filtri',{})},salvati=new Set(mem.leggi('corsi-salvati',[])),D=[],C=[],mostra=30,catC='',vista='corsi';
+const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ');
+const oggi=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const data=(s,anno)=>{const[a,m,g]=s.split('-');return (+g==1?'1°':+g)+' '+MESI[m-1]+(anno?' '+a:'')};
+const plur=(n,a,b)=>n.toLocaleString('it-IT')+' '+(n==1?a:b);
+const SIN={palestra:'ginnast',computer:'informatic',pc:'informatic',cucire:'cucit',cantare:'canto',ballare:'ball',dipingere:'pittur',cucinare:'cucina',disegnare:'disegn',foto:'fotograf',piscina:'nuoto',telefono:'smartphone',cellulare:'smartphone',ai:'intelligenza artificiale',recitare:'recitaz'};
+function passa(c,no){
+ if(F.q&&no!='q'){for(const p of norm(F.q).split(/\s+/).filter(Boolean)){const s=SIN[p];if(!(p.length<4?(' '+c._t).includes(' '+p):c._t.includes(p))&&!(s&&c._t.includes(s)))return false}}
+ if(F.k&&no!='k'&&c.k!=F.k)return false;
+ if(F.com&&no!='com'&&c.c!=F.com)return false;
+ if(F.eta&&no!='eta'&&!c.e.includes(F.eta))return false;
+ if(F.org&&no!='org'&&c.o!=F.org)return false;
+ if(no!='quando'){if(F.gio&&!(c.g||[]).includes(+F.gio))return false;if(F.mom&&!(c.f||[]).includes(F.mom))return false}
+ if(F.gr&&!c.gr)return false;if(F.fut&&!(c.s&&c.s>=oggi))return false;if(F.lib&&c.x)return false;
+ return true}
+function sel(id,voci,tutti,val){const s=$(id);s.replaceChildren(new Option(tutti,''),...voci.map(([v,t])=>new Option(t,v)));s.value=val;if(s.value!==val)s.value=''}
+const cuore='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+function scheda(c){
+ const a=el('article','sch');a.id=c.id;const t=el('div','t');t.append(el('h3','',c.t));
+ const b=el('button','sal');b.innerHTML=cuore;const agg=()=>{const s=salvati.has(c.id);b.setAttribute('aria-pressed',s);b.setAttribute('aria-label',(s?'Togli dai salvati: ':'Salva: ')+c.t)};agg();
+ b.addEventListener('click',()=>{salvati.has(c.id)?salvati.delete(c.id):salvati.add(c.id);mem.scrivi('corsi-salvati',[...salvati]);agg();if(vista=='salvati')disSalvati()});
+ t.append(b);a.append(t,el('div','k',CAT[c.k]));
+ if(c.x)a.append(el('span','st x','Posti esauriti al '+data(c.v,1)));
+ else if(c.s&&c.s>=oggi)a.append(el('span','st',c.o.startsWith('Università Popolare')?'Secondo semestre dal '+data(c.s):'Parte il '+data(c.s)));
+ const d=el('dl'),r=(k,v,no)=>{d.append(el('dt','',k),el('dd',v?'':'no',v||no))};
+ r('Quando',c.w||(c.g&&c.s?GG[c.g[0]]+' '+data(c.s):''),'da chiedere');
+ r('Dove',[c.c,c.p].filter(Boolean).join(', '));
+ r('Prezzo',c.pr,'non indicato');if(c.a)r('Per chi',c.a);
+ r('Con',c.con?c.o+' ('+c.con+')':c.o);if(c.m=='mista')r('Modo','in presenza oppure online');
+ a.append(d);if(c.n)a.append(el('p','n',c.n));
+ const l=el('a','v','Vai alla pagina di chi organizza');l.href=c.u;l.target='_blank';l.rel='noopener';a.append(l);return a}
+function disegna(){
+ mem.scrivi('corsi-filtri',F);
+ const R=D.filter(c=>passa(c));
+ // griglia
+ const Q=D.filter(c=>passa(c,'quando')),n={};let mx=1;for(const m in MM)for(let g=1;g<8;g++){const x=Q.filter(c=>(c.g||[]).includes(g)&&(c.f||[]).includes(m)).length;n[m+g]=x;mx=Math.max(mx,x)}
+ $('griglia').replaceChildren(el('span'),...['lun','mar','mer','gio','ven','sab','dom'].map(x=>el('span','',x)),...Object.keys(MM).flatMap(m=>[el('span','o',MM[m]=='pomeriggio'?'pom.':MM[m]=='mattina'?'matt.':'sera'),...[1,2,3,4,5,6,7].map(g=>{const x=n[m+g],b=el('button','h'+(x?Math.min(4,1+Math.floor(Math.sqrt(x/mx)*3.99)):0),x);const on=F.gio==g&&F.mom==m;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',GG[g]+' '+MM[m]+', '+plur(x,'corso','corsi'));b.dataset.c=m+g;b.addEventListener('click',()=>{F.gio=on?'':String(g);F.mom=on?'':m;cambia();$('griglia').querySelector('[data-c='+m+g+']').focus({preventScroll:true})});return b})]));
+ // materie
+ const K=D.filter(c=>passa(c,'k'));const sx=$('cat').scrollLeft;
+ $('cat').replaceChildren(...[['','Tutte'],...Object.entries(CAT)].map(([k,t])=>{const b=el('button','c',t);b.append(el('small','',k?K.filter(c=>c.k==k).length:K.length));b.setAttribute('aria-pressed',F.k==k);b.addEventListener('click',()=>{F.k=F.k==k?'':k;cambia()});return b}));$('cat').scrollLeft=sx;
+ $('lev').replaceChildren(...[['gr','Gratis'],['fut','Non ancora iniziati'],['lib','Nascondi esauriti']].map(([k,t])=>{const b=el('button','lev c',t);b.setAttribute('aria-pressed',!!F[k]);b.addEventListener('click',()=>{F[k]=F[k]?0:1;cambia()});return b}));
+ const op=k=>[...new Set(D.map(c=>c[k]))].sort((a,b)=>a.localeCompare(b,'it')).map(v=>[v,v]);
+ sel('com',op('c'),'Tutti',F.com);sel('org',op('o'),'Tutti',F.org);sel('eta',Object.entries(ETA),'Tutte',F.eta);sel('gio',GG.map((g,i)=>[String(i),g]).slice(1),'Tutti',F.gio);
+ $('conta').textContent=plur(R.length,'corso','corsi')+(F.mom?' di '+MM[F.mom]:'');
+ $('azzera').hidden=!Object.keys(V0).some(k=>F[k]!=V0[k]);
+ $('lista').replaceChildren(...R.slice(0,mostra).map(scheda));$('altri').hidden=R.length<=mostra;
+ $('nulla').hidden=R.length>0;$('nullap').textContent='Prova a togliere un filtro. Il catalogo sta crescendo, quindi un corso che manca qui può esistere lo stesso.'}
+function cambia(){mostra=30;disegna()}
+function schedaC(c){const a=el('article','sch');a.id=c.id;a.append(el('h3','',c.t),el('div','k',c.k));if(c.d)a.append(el('p','n',c.d));const d=el('dl');d.append(el('dt','','Dove'),el('dd','',[c.c,c.p].filter(Boolean).join(', ')));
+ if(c.a0!=null||c.a1!=null)d.append(el('dt','','Età'),el('dd','',c.a0!=null&&c.a1!=null?c.a0+'-'+c.a1+' anni':c.a0!=null?'dai '+c.a0+' anni':'fino a '+c.a1+' anni'));
+ const l=el('a','v','Vai al sito');l.href=c.u;l.target='_blank';l.rel='noopener';a.append(d,l);return a}
+function disCentri(){const co=$('comc').value,ks=[...new Set(C.map(c=>c.k))];
+ $('catc').replaceChildren(...['',...ks].map(k=>{const b=el('button','c',k||'Tutte');b.setAttribute('aria-pressed',catC==k);b.addEventListener('click',()=>{catC=k;disCentri()});return b}));
+ const R=C.filter(c=>(!catC||c.k==catC)&&(!co||c.c==co));$('contac').textContent=plur(R.length,'posto','posti');$('listac').replaceChildren(...R.map(schedaC))}
+function disSalvati(){const R=D.filter(c=>salvati.has(c.id));$('salp').textContent=R.length?'Li ritrovi qui ogni volta che apri il sito da questo dispositivo.':'Non hai ancora salvato nessun corso. Tocca il segnalibro in alto a destra su una scheda.';$('listas').replaceChildren(...R.map(scheda))}
+function vai(v){vista=v;for(const s of ['corsi','centri','salvati','come'])$('v-'+s).hidden=s!=v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v=='salvati')disSalvati()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{vai(b.dataset.v);scrollTo(0,0)}));
+document.querySelector('.nome').addEventListener('click',e=>{e.preventDefault();vai('corsi');scrollTo(0,0)});
+let tq;$('q').value=F.q;$('q').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=e.target.value.trim();cambia()},150)});
+for(const k of ['com','eta','org'])$(k).addEventListener('change',e=>{F[k]=e.target.value;cambia()});
+$('gio').addEventListener('change',e=>{F.gio=e.target.value;if(!F.gio)F.mom='';cambia()});
+$('comc').addEventListener('change',disCentri);
+$('azzera').addEventListener('click',()=>{F={...V0};$('q').value='';cambia()});
+$('altri').addEventListener('click',()=>{const n=mostra;mostra+=30;disegna();$('lista').children[n]?.querySelector('.v')?.focus({preventScroll:true})});
+vai('corsi');
+const h=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x};
+Promise.all(['corsi.json','centri.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,c])=>{
+ // davanti chi deve ancora partire, in fondo gli esauriti
+ const p=x=>x.x?2:x.s&&x.s>=oggi&&x.s<oggi.slice(0,4)*1+1+'-01-31'?0:1;
+ D=d.map(x=>({...x,_t:norm([x.t,x.o,x.con,x.c,x.p,CAT[x.k]].join(' ')),_p:p(x),_h:h(x.id)})).sort((a,b)=>a._p-b._p||(a._p==0?a.s.localeCompare(b.s):0)||a._h-b._h);
+ C=c.sort((a,b)=>a.t.localeCompare(b.t,'it'));
+ const nc=new Set(D.map(x=>x.c)).size;$('titolo').textContent=D.length.toLocaleString('it-IT')+' corsi a Torino e provincia';
+ $('piede').textContent='Corsi di '+new Set(D.map(x=>x.o)).size+' organizzatori in '+nc+' comuni. Ultima lettura delle pagine: '+data(D.reduce((m,x)=>x.v>m?x.v:m,''),1)+'.';
+ sel('comc',[...new Set(C.map(x=>x.c))].sort((a,b)=>a.localeCompare(b,'it')).map(v=>[v,v]),'Tutti','');disegna();disCentri()
+}).catch(()=>{$('conta').textContent='Non riesco a caricare i corsi. Ricarica la pagina.'});
+})();
+</script>
+</body>
+</html>
