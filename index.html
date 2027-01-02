@@ -90,6 +90,31 @@ h1{font-size:clamp(1.9rem,7vw,3.1rem);font-weight:800;letter-spacing:-.02em}
 .come h2{font-size:1.25rem;margin:26px 0 4px}.come p{margin:6px 0}
 footer{padding:26px 0 40px;color:var(--muto);font-size:.92rem}
 @media(min-width:820px){.apri{grid-template-columns:1fr 1fr;align-items:center;padding:40px 0 30px}.fil{grid-template-columns:repeat(4,1fr)}.cat{flex-wrap:wrap;overflow:visible}}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#v-corsi{padding-top:12px}
+#cats{display:grid;gap:8px;height:clamp(340px,calc(100svh - 246px),540px);grid-auto-rows:minmax(0,1fr)}
+#cats button{border:0;min-width:0;padding:6px;font-weight:700;line-height:1.14;color:var(--ink);background:none}
+#cats small{display:block;font-weight:600;font-size:13px;margin-top:3px;font-variant-numeric:tabular-nums;min-height:1.14em}
+#cats svg,#bag svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#cats b{font-weight:700}
+#cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cats button{background:var(--k);color:#fff;border-radius:14px;font-size:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:9px}
+#bag{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin-top:8px;border:2px solid var(--verde);border-radius:12px;background:none;padding:6px 14px;font-weight:700;text-align:left}
+#bag small{margin-left:auto;color:var(--muto);font-weight:600;font-size:13px}#bag svg{width:24px;height:24px}
+.testa h2{font-size:clamp(1.7rem,7vw,2.4rem);font-weight:800;margin-top:2px}.testa h2:focus{outline:0}
+.agg p{margin:6px 0 0}
+#filtri{margin-top:10px;background:var(--carta);border-radius:12px}
+#filtri>summary{display:flex;align-items:center;min-height:50px;padding:0 16px;font-weight:700;cursor:pointer;list-style:none}
+#filtri>summary::-webkit-details-marker{display:none}
+#filtri>summary small{margin-left:8px;color:var(--avviso);font-weight:700}
+#filtri>summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--verde);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+#filtri[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+#filtri>div{padding:0 16px 16px}#filtri .sett{padding:0 0 16px;border-radius:0}
+@media(max-width:819px){#filtri .gr{gap:3px}#filtri .gr button{font-size:.74rem}header .w{padding-top:2px}.nome{line-height:38px}nav button{min-height:44px}}
+@media(min-width:820px){#v-corsi{padding-top:22px}
+#cats{grid-template-columns:repeat(6,minmax(0,1fr));height:290px}#cats button{font-size:17px;padding:14px}
+#filtri>div{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}#filtri .fil{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -97,14 +122,15 @@ footer{padding:26px 0 40px;color:var(--muto);font-size:.92rem}
 <nav aria-label="Pagine"><button data-v="corsi">Corsi</button><button data-v="centri">Scuole e centri</button><button data-v="salvati">Salvati</button><button data-v="come">Guida</button></nav></div></header>
 <main class="w">
 <section id="v-corsi">
-<div class="apri"><div><h1 id="titolo">Corsi a Torino e provincia</h1>
-<p id="sotto">Per ogni età, in presenza. Cerca una materia oppure tocca il momento in cui sei libero.</p>
-<input class="cerca" id="q" type="search" placeholder="Per esempio inglese, yoga, chitarra" aria-label="Cerca un corso" autocomplete="off"></div>
-<div class="sett"><h2>Quando sei libero?</h2><p>I numeri dicono quanti corsi ci sono in quel momento.</p><div class="gr" id="griglia"></div></div></div>
-<div class="cat" id="cat" role="group" aria-label="Materia"></div>
-<div class="fil"><label>Comune<select id="com"></select></label><label>Età<select id="eta"></select></label><label>Giorno<select id="gio"></select></label><label>Chi organizza<select id="org"></select></label></div>
-<div class="lv" id="lev"></div>
-<div class="agg"><button class="lev c" id="bag" aria-expanded="false">Aggiornamento professionale</button><div id="agw" hidden><p>Corsi per chi già lavora, divisi per mestiere. Alcuni sono obbligatori, altri consigliati.</p><div class="cat" id="mest" role="group" aria-label="Mestiere"></div></div></div>
+<h1 id="titolo" class="vh">Corsi a Torino e provincia</h1>
+<div id="casa"><div id="cats" role="group" aria-label="Categorie"></div><button id="bag"></button></div>
+<div id="dentro" class="testa" hidden><button class="testo" id="tutte">Tutte le categorie</button><h2 id="dt" tabindex="-1"></h2></div>
+<div class="agg" id="agw" hidden><p>Corsi per chi già lavora, divisi per mestiere.</p><div class="cat" id="mest" role="group" aria-label="Mestiere"></div></div>
+<input class="cerca" id="q" type="search" placeholder="Cerca: inglese, yoga, chitarra" aria-label="Cerca un corso" autocomplete="off">
+<details id="filtri"><summary>Scegli comune, età e giorno<small id="nfil"></small></summary><div>
+<div class="sett"><h2>Quando sei libero?</h2><div class="gr" id="griglia" style="margin-top:10px"></div></div>
+<div><div class="fil"><label>Comune<select id="com"></select></label><label>Età<select id="eta"></select></label><label>Giorno<select id="gio"></select></label><label>Chi organizza<select id="org"></select></label></div>
+<div class="lv" id="lev"></div></div></div></details>
 <div class="conta"><h2 id="conta" aria-live="polite">Carico i corsi</h2><button class="testo" id="azzera" hidden>Togli i filtri</button></div>
 <p id="ancheag" hidden><button class="testo" id="vaiag"></button></p>
 <div class="lista" id="lista"></div><div id="nulla" class="vuoto" hidden><h3>Nessun corso con questi filtri</h3><p id="nullap"></p></div>
@@ -122,7 +148,7 @@ footer{padding:26px 0 40px;color:var(--muto);font-size:.92rem}
 <h2>Prima di iscriverti</h2><p>Controlla sempre la pagina dell’organizzatore: posti, date e prezzi cambiano. L’iscrizione si fa da loro, non qui.</p>
 <h2>Settimane A e B</h2><p>Alcune Unitre fanno lezione una settimana sì e una no. A e B sono i due turni: il calendario è sul sito dell’Unitre.</p>
 <h2>Che cosa manca</h2><p>Il catalogo sta crescendo. Mancano ancora molte associazioni, diverse piscine e tanti comuni più piccoli. Alcune scuole non pubblicano giorni, orari o prezzi: in quel caso la scheda li lascia vuoti e il link porta alla loro pagina. Per ora ci sono solo corsi che si possono seguire in presenza.</p>
-<h2>Aggiornamento professionale</h2><p>I corsi per insegnanti, sicurezza sul lavoro, patenti professionali, sanitari e altri mestieri non sono mescolati agli altri: li trovi toccando il pulsante «Aggiornamento professionale» sotto i filtri. Quelli utili a tutti, come l’uso del defibrillatore, restano in tutte e due le liste.</p>
+<h2>Aggiornamento professionale</h2><p>I corsi per insegnanti, sicurezza sul lavoro, patenti professionali, sanitari e altri mestieri non sono mescolati agli altri: li trovi toccando il pulsante «Aggiornamento professionale» sotto le categorie. Quelli utili a tutti, come l’uso del defibrillatore, restano in tutte e due le liste.</p>
 <h2>I corsi salvati</h2><p>Restano solo su questo telefono o computer.</p></section>
 </main>
 <footer class="w" id="piede"></footer>
@@ -136,7 +162,11 @@ const GG=['','lunedì','martedì','mercoledì','giovedì','venerdì','sabato','d
 const MESI='gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(' ');
 const mem={leggi(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},scrivi(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const V0={q:'',k:'',com:'',eta:'',gio:'',mom:'',org:'',gr:0,fut:0,lib:0,ag:''};
-let F={...V0,...mem.leggi('corsi-filtri',{}),gio:'',mom:'',ag:''}, // all'apertura nessun giorno scelto (Manlio, 2/1/2027)
+const COL={sport:'#0b7a5c',ballo:'#b8325e',musica:'#6a3fb0',lavoro:'#41566b',lingue:'#1f5fb8',arte:'#a8520a',teatro:'#8c2f7b',cultura:'#6f5b1c',scienza:'#0f7080',digitale:'#34409c',cucina:'#bd3a22',giochi:'#4a7013'};
+const ICO={lingue:'<path d="M3 5h11v8H8l-3 3v-3H3z"/><path d="M17 9h4v8h-2v3l-3-3h-5v-1"/>',sport:'<circle cx="14" cy="4.5" r="2"/><path d="M5 10l4-2.500 4 1.500-2 5 4 2v5M11 14l-2 3H5M13 9l2 3h4"/>',arte:'<path d="M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.500-2.500C13 17 14 16 15.500 16H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 12h.01M9.500 7.500h.01M14.500 7.500h.01"/>',cultura:'<path d="M3 9l9-5 9 5zM5 20h14M6 9v8M10 9v8M14 9v8M18 9v8M4 17h16"/>',scienza:'<path d="M9 3h6M10 3v6l-6 10a1.500 1.500 0 0 0 1.300 2h13.400a1.500 1.500 0 0 0 1.300-2L14 9V3M7.500 14h9"/>',teatro:'<path d="M4 4c5 2 11 2 16 0v8c0 5-4 8-8 9-4-1-8-4-8-9z"/><path d="M8 9.500h2.500M13.500 9.500H16M8.500 14c2 2 5 2 7 0"/>',musica:'<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>',ballo:'<circle cx="12" cy="4" r="2"/><path d="M12 7v6M12 9L6 5M12 9l6-3M12 13l-4 8M12 13l5 2-1 5"/>',cucina:'<path d="M4 11h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 11h20M9 7c-1-1 1-2 0-4M14 7c-1-1 1-2 0-4"/>',digitale:'<path d="M5 5h14v10H5zM2 19h20"/>',giochi:'<path d="M12 21v-9M12 14c-5 0-7-3-7-7 5 0 7 3 7 7zM12 12c0-4 2-7 7-7 0 5-3 7-7 7M7 21h10"/>',lavoro:'<path d="M3 8h18v11H3zM9 8V5h6v3M3 13h18"/>'};
+const ico=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>';
+const ORD=['sport','ballo','musica','lavoro','lingue','arte','teatro','cultura','scienza','digitale','cucina','giochi'];
+let F={...V0,...mem.leggi('corsi-filtri',{}),gio:'',mom:'',k:'',ag:''}, // all'apertura nessun giorno scelto (Manlio, 2/1/2027)
  salvati=new Set(mem.leggi('corsi-salvati',[])),D=[],mostra=30,VO={},P=[],FC={q:'',k:'',v:'',com:''},mostraC=30,posto=null,scrollC=0,vista='corsi';
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ');
 const oggi=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -173,22 +203,35 @@ function scheda(c){
  r('Con',c.con?c.o+' ('+c.con+')':c.o);if(c.m=='mista')r('Modo','in presenza oppure online');
  a.append(d);if(c.n)a.append(el('p','n',c.n));
  const l=el('a','v','Vai alla pagina di chi organizza');l.href=c.u;l.target='_blank';l.rel='noopener';a.append(l);return a}
+function disCat(){
+ const den=F.k||F.ag;$('casa').hidden=!!den;$('dentro').hidden=!den;if(den){$('dt').textContent=F.ag?'Aggiornamento professionale':CAT[F.k];return}
+ const n={};for(const c of D)if(passa(c,'k'))n[c.k]=(n[c.k]||0)+1;
+ const num=x=>D.length?(x||0).toLocaleString('it-IT'):'';
+ const fai=k=>{const b=el('button');b.dataset.k=k;b.style.setProperty('--k',COL[k]);
+  b.innerHTML=ico(k);
+  const t=el('span','',CAT[k].replace('da te','da te'));t.append(el('small','',num(n[k])));b.append(t);b.addEventListener('click',()=>entra('#materia-'+k));return b};
+ $('cats').replaceChildren(...ORD.map(fai));
+ const b=$('bag');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>';b.append(el('span','','Aggiornamento professionale'),el('small','',num(D.filter(c=>passa(c,'ag')).length)))}
+// una categoria ha il suo indirizzo, così il tasto indietro del telefono riporta alle categorie
+function leggi(){const m=location.hash.match(/^#materia-([a-z]+)$/);applica(m&&CAT[m[1]]?m[1]:'',location.hash=='#aggiornamento')}
+function applica(k,ag){const c=F.k!=k||!!F.ag!=ag;F.k=k;F.ag=ag?F.ag||'tutti':'';if(c){cambia();scrollTo(0,0)}}
+function entra(h){try{history.pushState({m:1},'',h)}catch(e){}applica(h.startsWith('#materia-')?h.slice(9):'',h=='#aggiornamento');$('dt').focus({preventScroll:true})}
+function casa(){if(F.k||F.ag){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}applica('',false)}}
 function disegna(){
+ if(!D.length){disCat();return}
  mem.scrivi('corsi-filtri',F);
  const R=D.filter(c=>passa(c));
  // griglia
  const Q=D.filter(c=>passa(c,'quando')),n={};let mx=1;for(const m in MM)for(let g=1;g<8;g++){const x=Q.filter(c=>(c.g||[]).includes(g)&&(c.f||[]).includes(m)).length;n[m+g]=x;mx=Math.max(mx,x)}
  $('griglia').replaceChildren(el('span'),...['lun','mar','mer','gio','ven','sab','dom'].map(x=>el('span','',x)),...Object.keys(MM).flatMap(m=>[el('span','o',MM[m]=='pomeriggio'?'pom.':MM[m]=='mattina'?'matt.':'sera'),...[1,2,3,4,5,6,7].map(g=>{const x=n[m+g],b=el('button','h'+(x?Math.min(4,1+Math.floor(Math.sqrt(x/mx)*3.99)):0),x);const on=F.gio==g&&F.mom==m;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',GG[g]+' '+MM[m]+', '+plur(x,'corso','corsi'));b.dataset.c=m+g;b.addEventListener('click',()=>{F.gio=on?'':String(g);F.mom=on?'':m;cambia();$('griglia').querySelector('[data-c='+m+g+']').focus({preventScroll:true})});return b})]));
- // materie
- const K=D.filter(c=>passa(c,'k'));const sx=$('cat').scrollLeft;
- $('cat').replaceChildren(...[['','Tutte'],...Object.entries(CAT)].map(([k,t])=>{const b=el('button','c',t);b.append(el('small','',k?K.filter(c=>c.k==k).length:K.length));b.setAttribute('aria-pressed',F.k==k);b.addEventListener('click',()=>{F.k=F.k==k?'':k;cambia()});return b}));$('cat').scrollLeft=sx;
+ disCat();
  $('lev').replaceChildren(...[['gr','Gratis'],['fut','Non ancora iniziati'],['lib','Nascondi esauriti']].map(([k,t])=>{const b=el('button','lev c',t);b.setAttribute('aria-pressed',!!F[k]);b.addEventListener('click',()=>{F[k]=F[k]?0:1;cambia()});return b}));
- $('bag').setAttribute('aria-pressed',!!F.ag);$('bag').setAttribute('aria-expanded',!!F.ag);$('agw').hidden=!F.ag;
+ $('agw').hidden=!F.ag;
  if(F.ag){const A=D.filter(c=>passa(c,'ag'));const sm=$('mest').scrollLeft;$('mest').replaceChildren(...[['tutti','Tutti i mestieri'],...Object.entries(AG)].map(([k,t])=>{const n=k=='tutti'?A.length:A.filter(c=>c.ag==k).length;if(!n&&F.ag!=k)return null;const b=el('button','c',t);b.append(el('small','',n));b.setAttribute('aria-pressed',F.ag==k);b.addEventListener('click',()=>{F.ag=k;cambia();[...$('mest').children].find(x=>x.textContent.startsWith(t))?.focus({preventScroll:true})});return b}).filter(Boolean));$('mest').scrollLeft=sm}
  const op=k=>[...new Set(D.map(c=>c[k]))].sort((a,b)=>a.localeCompare(b,'it')).map(v=>[v,v]);
  sel('com',op('c'),'Tutti',F.com);sel('org',op('o'),'Tutti',F.org);sel('eta',Object.entries(ETA),'Tutte',F.eta);sel('gio',GG.map((g,i)=>[String(i),g]).slice(1),'Tutti',F.gio);
  $('conta').textContent=plur(R.length,'corso','corsi')+(F.mom?' di '+MM[F.mom]:'');
- $('azzera').hidden=!Object.keys(V0).some(k=>F[k]!=V0[k]);
+ $('azzera').hidden=!Object.keys(V0).some(k=>k!='k'&&k!='ag'&&F[k]!=V0[k]);const nf=['com','eta','gio','org','gr','fut','lib'].filter(k=>F[k]).length;$('nfil').textContent=nf?plur(nf,'attivo','attivi'):'';
  const na=F.ag?0:(()=>{F.ag='tutti';const x=D.filter(c=>!c.an&&passa(c)).length;F.ag='';return x})();$('ancheag').hidden=!na;$('vaiag').textContent='Vedi anche '+plur(na,'corso','corsi')+' di aggiornamento professionale';
  $('lista').replaceChildren(...R.slice(0,mostra).map(scheda));$('altri').hidden=R.length<=mostra;
  $('nulla').hidden=R.length>0;$('nullap').textContent='Prova a togliere un filtro. Il catalogo sta crescendo, quindi un corso che manca qui può esistere lo stesso.'}
@@ -244,11 +287,11 @@ function disPosto(p){$('pnome').textContent=p.t;$('psotto').textContent=p.com.le
 function apriPosto(p,nuovo){if(nuovo){scrollC=scrollY;try{history.pushState({posto:p.id},'','#'+p.id)}catch(e){}}
  posto=p;disPosto(p);vai('posto');scrollTo(0,0);$('pnome').focus({preventScroll:true})}
 function chiudiPosto(){posto=null;vai('centri');scrollTo(0,scrollC)}
-function dallIndirizzo(){const p=P.find(x=>'#'+x.id==location.hash);if(p)apriPosto(p);else if(vista=='posto')chiudiPosto()}
+function dallIndirizzo(){const p=P.find(x=>'#'+x.id==location.hash);if(p)apriPosto(p);else{if(vista=='posto')chiudiPosto();leggi()}}
 function disSalvati(){const R=D.filter(c=>salvati.has(c.id));$('salp').textContent=R.length?'Li ritrovi qui ogni volta che apri il sito da questo dispositivo.':'Non hai ancora salvato nessun corso. Tocca il segnalibro in alto a destra su una scheda.';$('listas').replaceChildren(...R.map(scheda))}
 function vai(v){vista=v;for(const s of ['corsi','centri','posto','salvati','come'])$('v-'+s).hidden=s!=v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==(v=='posto'?'centri':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v=='salvati')disSalvati()}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{lascia();vai(b.dataset.v);scrollTo(0,0)}));
-document.querySelector('.nome').addEventListener('click',e=>{e.preventDefault();lascia();vai('corsi');scrollTo(0,0)});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{lascia();if(b.dataset.v=='corsi')casa();vai(b.dataset.v);scrollTo(0,0)}));
+document.querySelector('.nome').addEventListener('click',e=>{e.preventDefault();lascia();casa();vai('corsi');scrollTo(0,0)});
 function lascia(){if(posto){posto=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
 addEventListener('popstate',dallIndirizzo);
 $('indietro').addEventListener('click',()=>{let s=null;try{s=history.state}catch(e){}if(s&&s.posto)history.back();else{lascia();chiudiPosto()}});
@@ -260,11 +303,13 @@ let tq;$('q').value=F.q;$('q').addEventListener('input',e=>{clearTimeout(tq);tq=
 for(const k of ['com','eta','org'])$(k).addEventListener('change',e=>{F[k]=e.target.value;cambia()});
 $('gio').addEventListener('change',e=>{F.gio=e.target.value;if(!F.gio)F.mom='';cambia()});
 $('comc').addEventListener('change',e=>{FC.com=e.target.value;cambiaC()});
-$('bag').addEventListener('click',()=>{F.ag=F.ag?'':'tutti';cambia()});
-$('vaiag').addEventListener('click',()=>{F.ag='tutti';cambia();$('bag').focus()});
-$('azzera').addEventListener('click',()=>{F={...V0};$('q').value='';cambia()});
+$('bag').addEventListener('click',()=>entra('#aggiornamento'));
+$('tutte').addEventListener('click',()=>{let s=null;try{s=history.state}catch(e){}if(s&&s.m)history.back();else casa()});
+$('vaiag').addEventListener('click',()=>{entra('#aggiornamento')});
+$('azzera').addEventListener('click',()=>{F={...V0,k:F.k,ag:F.ag};$('q').value='';cambia()});
 $('altri').addEventListener('click',()=>{const n=mostra;mostra+=30;disegna();$('lista').children[n]?.querySelector('.v')?.focus({preventScroll:true})});
-vai('corsi');
+vai('corsi');$('filtri').open=innerWidth>=820;
+disCat();
 const h=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x};
 Promise.all(['corsi.json','centri.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,c])=>{
  // davanti chi deve ancora partire, in fondo gli esauriti
