@@ -131,7 +131,8 @@ const GG=['','lunedì','martedì','mercoledì','giovedì','venerdì','sabato','d
 const MESI='gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(' ');
 const mem={leggi(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},scrivi(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const V0={q:'',k:'',com:'',eta:'',gio:'',mom:'',org:'',gr:0,fut:0,lib:0};
-let F={...V0,...mem.leggi('corsi-filtri',{})},salvati=new Set(mem.leggi('corsi-salvati',[])),D=[],mostra=30,VO={},P=[],FC={q:'',k:'',v:'',com:''},mostraC=30,posto=null,scrollC=0,vista='corsi';
+let F={...V0,...mem.leggi('corsi-filtri',{}),gio:'',mom:''}, // all'apertura nessun giorno scelto (Manlio, 2/1/2027)
+ salvati=new Set(mem.leggi('corsi-salvati',[])),D=[],mostra=30,VO={},P=[],FC={q:'',k:'',v:'',com:''},mostraC=30,posto=null,scrollC=0,vista='corsi';
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ');
 const oggi=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const data=(s,anno)=>{const[a,m,g]=s.split('-');return (+g==1?'1°':+g)+' '+MESI[m-1]+(anno?' '+a:'')};
